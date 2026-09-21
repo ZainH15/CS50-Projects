@@ -1,0 +1,13 @@
+services:
+  web:
+    image: python:3.12-bookworm
+    working_dir: /workspace
+    network_mode: host
+    volumes:
+      - .:/workspace
+    environment:
+      IS_ALLOY: ${IS_ALLOY:-false}
+      PORT: 8000
+      BUILD_DIR: /tmp/cs50-build
+      PYTHONUNBUFFERED: "1"
+    command: bash -lc "gcc --version >/dev/null && python3 web/server.py"
